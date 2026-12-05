@@ -1,0 +1,11 @@
+# Preface
+
+In the 2020s, software engineering is going through a major shift. The rise of generative AI challenges every aspect of the software engineering lifecycle. The craftsmanship of software is being infused with exciting new opportunities and earth-shattering changes. Software engineering requires a combination of creative minds, critical thinking, and principled approaches, making it one of the most exciting areas of human creativity over the past few decades. In particular, agility has been a collective pursuit to deliver higher-quality software faster. Now, with a new breed of human-made intelligence that has demonstrated tremendous capabilities in creation, reasoning, and tireless execution, many engineers find themselves at a loss: What does software engineering mean in the new era of AI? And how do software engineers find ways to coexist with this new form of intelligence?
+
+The goal of this online book is to collect and summarize emerging software engineering practices, not only for designing and constructing agentic systems but, more importantly, for leveraging the capabilities of agentic systems to redesign software engineering processes. With this book, we hope to establish a shared understanding and identify repeatable patterns that provide practical guidance to software engineers, architects, project managers, and product designers. We also hope to provide foundational literature for young students who seek to pursue a career in software engineering. We want to equip them with the right knowledge and a framework for thinking that will help them thrive in the new AI era, which is still unfolding as we write this book.
+
+As I write this preface, I am alone in this project. Most of the initial text is essentially a journal of my own experiences and observations from working on projects of various sizes and in different contexts. My intention, however, is to incorporate as much collective wisdom as possible and to keep up with the ever-changing agentic landscape. This is why this book takes the form of a repository rather than a traditional publication. I hope that by the time you read this draft, you will see a list of contributors. And I welcome your input and contributions to make this a valuable resource for future generations of software engineers.
+
+Haishi  
+December 2026  
+Carnation, Washington, USA

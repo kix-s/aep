@@ -1,21 +1,23 @@
-MIT License
+# Licensing
 
-Copyright (c) 2026 kix-s
+Copyright (c) 2026 kix-s and contributors.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository contains both educational content and software. Different licenses apply to these materials.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## Book Content
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Unless otherwise specified, the text, diagrams, illustrations, and other educational materials in this repository are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+See [LICENSE-CONTENT](./LICENSE-CONTENT) for the full license text.
+
+https://creativecommons.org/licenses/by/4.0/
+
+## Software
+
+Unless otherwise specified, source code, code samples, scripts, tools, and CI/CD configurations, including code samples embedded in the book, are licensed under the MIT License.
+
+See [LICENSE-CODE](./LICENSE-CODE) for the full license text.
+
+## Third-Party Materials
+
+Third-party materials included in this repository may be subject to their respective licenses and copyright notices.
