@@ -6,7 +6,7 @@
 
 ### Part I: Foundations
 
-* [**Chapter 1: Introduction**](./chapter-1-introduction.md)
+* [**Chapter 1: Software Engineering in the Era of AI**](./chapter-1-software-engineering-in-the-era-of-ai.md)
 * **Chapter x: Intentions**
 * **Chapter x: Intelligence**
 * **Chapter x: Probabilistic Reasoning and Deterministic Execution**
@@ -96,5 +96,6 @@ We used generative AI for the following activities in developing this book:
 * Preliminary fact-checking and logical coherence checks.
 * Generation and maintenance of CI/CD pipelines.
 * Generation of code samples and tools.
+* Generation of chapter summaries.
 
 The contributors remain responsible for the accuracy, originality, and technical soundness of the book's content.
