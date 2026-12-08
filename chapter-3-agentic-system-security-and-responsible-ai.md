@@ -1,17 +1,3 @@
-# Chapter 3  - Agentic System Security and Responsible AI
-
-Trust is the foundation of a software system. As we have discussed in the first two chapters, intelligent systems powered by generative AI face some unique challenges, particularly because intelligent agents may not precisely follow the instructions given to them. This represents a departure from the conventional behavioral expectations of traditional software systems. Hence, when discussing agentic engineering practices, we need to pay particular attention to the concerns arising from this fundamental difference.
-
-With the rapid development of AI, we are also facing the unprecedented challenge of coexisting with intelligent entities whose reasoning capabilities may surpass our own in certain domains. We have witnessed the tremendous power of AI while also pondering its potential risks. AI can increasingly be leveraged by adversaries, such as spammers and hackers, to amplify their capabilities. Looking further ahead, advances in AI may even challenge some of the technological foundations upon which we have come to depend, such as the cryptographic algorithms that underpin the security of the modern Internet.
-
-This chapter examines some key aspects of agentic system security and the responsible use of AI. Although we will leave detailed engineering patterns and practices to later chapters, we will establish some general principles and conceptual frameworks for reasoning about these concerns. Before we proceed further, however, we need to clarify some terminology.
-
-## 3.1 Basic Concepts
-In the book title and throughout the first two chapters, we have casually used the terms "agentic" and "agents" in various places. Although we believe that general intuitions were sufficient for the first two chapters, we now need to clarify what we really mean by "agentic engineering" and "agents" in general, so that our subsequent discussions are better grounded.
-
-Generative AI has inspired a new set of engineering practices since the early 2020s. Many new concepts have emerged rapidly (and some have faded away just as quickly), without broad consensus on their precise definitions. We will present our definitions of these concepts in this section. Rather than aiming for scientific precision, we focus on common sense and intuitions that we believe will hold as the technology evolves. Hence, we deliberately avoid unnecessary specificity and aim to define just enough to establish a coherent conceptual foundation upon which we can build our reasoning throughout this book.
-
-### 3.1.1 Agents
 # Chapter 3 – Agentic System Security and Responsible AI
 
 Trust is the foundation of a software system. As we have discussed in the first two chapters, intelligent systems powered by generative AI face some unique challenges, particularly because intelligent agents may not precisely follow the instructions given to them. This represents a departure from the conventional behavioral expectations of traditional software systems. Hence, when discussing agentic engineering practices, we need to pay particular attention to the concerns arising from this fundamental difference.
