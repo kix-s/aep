@@ -1,5 +1,7 @@
 # Agentic Engineering Practices
 
+![aep](./images/cover.png)
+
 ## Table of Content
 
 * [Preface (2026)](./2026-preface.md)

@@ -1,5 +1,10 @@
 # Chapter 2 – Intents, Value, and Intellectual Property
 
+| | |
+|--------|--------|
+| **Learning Objectives** | 💡 Understand intents as a foundational abstraction for agentic systems.<br/>💡 Understand how intent fulfillment can be used to measure the effectiveness and efficiency of agentic systems.<br/>💡 Recognize the importance of capturing, accumulating, and preserving intellectual assets through intent fulfillment histories.<br/>💡 Understand how intents can support security, governance, reliability, and portability in agentic systems.<br/>💡 Understand how an intent-centric view enables value measurement, continuous optimization, and the discovery of new value opportunities. |
+||| 
+
 When we introduced the dual-loop process in Chapter 1, we placed intents at the center of the diagram. This was not accidental. We believe that intents and their fulfillment provide pivotal abstractions not only for understanding agentic systems but also for reasoning about the value these systems generate.
 
 The companies that are most successful in applying generative AI will not necessarily be those that use the latest and greatest models, but those that can establish a clear financial model, an operational value plane, a flywheel for continuous improvement, and an engine for innovation. More importantly, they need to ensure that the value generated through their continued use of AI is not merely transient, but contributes to the accumulation of enduring intellectual assets and sustainable competitive advantages.
