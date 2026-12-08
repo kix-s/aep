@@ -10,7 +10,7 @@
 
 * [**Chapter 1: Software Engineering in the Era of AI**](./chapter-1-software-engineering-in-the-era-of-ai.md)
 * [**Chapter 2: Intents, Value, and Intellectual Property**](./chapter-2-intents-value-and-intellectual-property.md)
-* **Chapter x: Basic Agentic Concepts**
+* [**Chapter 3: Agentic System Security and Responsible AI**](./chapter-3-agentic-system-security-and-responsible-ai.md)
 
 ### Part II: Agentic Software Engineering
 
