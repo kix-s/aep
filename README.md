@@ -7,11 +7,8 @@
 ### Part I: Foundations
 
 * [**Chapter 1: Software Engineering in the Era of AI**](./chapter-1-software-engineering-in-the-era-of-ai.md)
-* **Chapter x: Intentions**
-* **Chapter x: Intelligence**
-* **Chapter x: Probabilistic Reasoning and Deterministic Execution**
-* **Chapter x: Human–AI Collaboration**
-* **Chapter x: Abstraction, Composition, and Reusability**
+* [**Chapter 2: Intents, Value, and Intellectual Property**](./chapter-2-intents-value-and-intellectual-property.md)
+* **Chapter x: Basic Agentic Concepts**
 
 ### Part II: Agentic Software Engineering
 
