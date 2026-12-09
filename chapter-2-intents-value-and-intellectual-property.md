@@ -95,6 +95,8 @@ Throughout the rest of this book, we will discuss other benefits associated with
 
 * **Intent as a billing unit.** Intents can also serve as billing units for service providers. Unlike consumption-based billing, intent-based billing creates a direct economic incentive for service providers to optimize fulfillment paths and reduce resource consumption while maintaining fulfillment quality. This better aligns the economic interests of service providers with the value delivered to their customers.
 
+* **Alignment with Zero Data Retention (ZDR).** By independently managing intents and their associated fulfillment contexts, an agentic system can leverage models through stateless invocations without relying on model providers to maintain persistent contextual information. Only information relevant to a particular inference needs to be supplied to the model, while persistent business states and fulfillment histories remain under the organization's control. This architectural approach aligns well with ZDR requirements and facilitates data sovereignty, data minimization, and model independence when combined with appropriate provider-side retention controls.
+
 Many of these benefits share a common architectural foundation: the explicit representation and independent management of intents allow us to decouple business goals, fulfillment states, intelligence, and execution environments. This separation enables us to apply many established software engineering principles to agentic systems while accommodating the dynamic and probabilistic nature of intelligent agents.
 
 ## 2.2 Value Generation
