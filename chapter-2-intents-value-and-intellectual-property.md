@@ -156,3 +156,7 @@ In this chapter, we have examined the significance of treating intents as first-
 Ultimately, the success of an intelligent system should not be measured solely by the sophistication of the intelligence it employs, but by the value it delivers, the intellectual assets it accumulates, and its ability to continuously discover and realize new value opportunities.
 
 We believe that intent-centric engineering provides a foundational approach to achieving these objectives, allowing us to transform generative AI from a consumable capability into an enabler of sustainable growth and continuous innovation.
+
+## Different Perspectives
+
+*Share your perspectives here. Please refer to the [Contribution Guide](./README.md#contributions) for submission instructions.*

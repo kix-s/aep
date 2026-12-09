@@ -210,3 +210,7 @@ The key concepts introduced in this chapter include:
 A recurring theme throughout this chapter is separation of concerns. By separating intelligence from the mechanisms through which it is enabled, exercised, governed, hosted, and connected, we can allow different aspects of an agentic system to evolve independently. As intelligent models become increasingly capable, some mechanisms designed to compensate for their limitations may become obsolete, while mechanisms that establish reliable operational boundaries remain necessary.
 
 With these concepts established, we are now better equipped to reason about the security and trustworthiness of agentic systems. In the next chapter, we will examine the fundamental principles of agentic system security and responsible AI.
+
+## Different Perspectives
+
+*Share your perspectives here. Please refer to the [Contribution Guide](./README.md#contributions) for submission instructions.*
