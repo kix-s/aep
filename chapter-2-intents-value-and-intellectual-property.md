@@ -93,6 +93,8 @@ Throughout the rest of this book, we will discuss other benefits associated with
 
 * **Proactive policy enforcement.** When intents are explicitly represented, they can be analyzed and classified before fulfillment begins. Based on the nature, scope, sensitivity, and potential consequences of an intent, appropriate governance policies can be selected and applied before any execution activities take place. These may include security restrictions, human approval requirements, resource budgets, model selection policies, and regulatory compliance requirements. This allows us to move from reactive monitoring of agent activities toward proactive governance of intent fulfillment.
 
+* **Intent as a billing unit.** Intents can also serve as billing units for service providers. Unlike consumption-based billing, intent-based billing creates a direct economic incentive for service providers to optimize fulfillment paths and reduce resource consumption while maintaining fulfillment quality. This better aligns the economic interests of service providers with the value delivered to their customers.
+
 Many of these benefits share a common architectural foundation: the explicit representation and independent management of intents allow us to decouple business goals, fulfillment states, intelligence, and execution environments. This separation enables us to apply many established software engineering principles to agentic systems while accommodating the dynamic and probabilistic nature of intelligent agents.
 
 ## 2.2 Value Generation
