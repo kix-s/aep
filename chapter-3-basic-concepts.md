@@ -136,7 +136,7 @@ However, from a security and governance perspective, reducing the constraints on
 
 ## 3.4 Teams of Agents
 
-A group of collaborating agents is often referred to as a *crew*, a *squad*, a *fleet*, or by similar terms. Regardless of the terminology, these groups of agents aim to fulfill complex user intents through collaboration. Within a team, different agents may assume specialized roles, exercise different authorities, leverage different forms of intelligence, and employ different fulfillment strategies. Although human organizational structures provide useful analogies for designing teams of agents, we do not necessarily need to reproduce such structures in agentic systems. Instead, we should reason about how different collaboration patterns can improve the effectiveness, efficiency, reliability, and security of intent fulfillment.
+A group of collaborating agents is often referred to as a *crew*, a *squad*, a *swarm*, a *fleet*, or by similar terms. Regardless of the terminology, these groups of agents aim to fulfill complex user intents through collaboration. Within a team, different agents may assume specialized roles, exercise different authorities, leverage different forms of intelligence, and employ different fulfillment strategies. Although human organizational structures provide useful analogies for designing teams of agents, we do not necessarily need to reproduce such structures in agentic systems. Instead, we should reason about how different collaboration patterns can improve the effectiveness, efficiency, reliability, and security of intent fulfillment.
 
 Some commonly used agent collaboration patterns include:
 
