@@ -2,6 +2,8 @@
 
 ![aep](./images/cover.png)
 
+**STATUS: Pre-release WIP Draft**
+
 ## Table of Content
 
 * [Preface (2026)](./2026-preface.md)
