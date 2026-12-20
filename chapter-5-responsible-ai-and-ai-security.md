@@ -10,188 +10,146 @@ In this chapter, we will primarily examine Responsible AI and AI security from a
 
 ## 5.1 Explainable AI
 
-As we discussed in Chapter 1, one of the fundamental advantages of AI is its ability to discover solutions to problems for which we do not have explicitly defined solutions. However, this also introduces a fundamental challenge: we may rely on models whose internal decision-making processes we do not fully understand. Ideally, we want to understand not only how an AI model behaves in general but also how and why it produces particular outcomes in individual instances. Such understanding allows us to establish appropriate levels of trust, diagnose undesirable behaviors, identify potential biases, and intervene meaningfully when necessary. These concerns have motivated an entire subfield of AI research known as **Explainable AI**, or XAI for short.
+One of the fundamental advantages of AI is its ability to discover solutions to problems for which we do not have explicitly defined solutions. However, we may consequently rely on models whose decision-making mechanisms we do not fully understand. Understanding these mechanisms helps us establish appropriate trust, diagnose undesirable behaviors, identify biases, and intervene meaningfully. These concerns have motivated a subfield of AI research known as **Explainable AI (XAI)**.
 
-There are several closely related concepts in XAI, particularly transparency, interpretability, and explainability. Although these terms are sometimes used interchangeably in the literature, we distinguish them in this book as representing a conceptual progression from visibility to understanding and, ultimately, to meaningful explanations.
+In this book, we distinguish three closely related concepts:
 
-* **Transparency** concerns whether we can examine how a model works.
-* **Interpretability** concerns whether we can comprehend what its internal structures and mechanisms mean.
-* **Explainability** concerns whether we can obtain meaningful accounts of its behaviors and outcomes.
+* **Transparency:** Whether we can examine how a model works.
+* **Interpretability:** Whether we can comprehend what its internal structures and mechanisms mean.
+* **Explainability:** Whether we can obtain meaningful accounts of its behaviors and outcomes.
 
-This progression is conceptual rather than a strict hierarchy. As we will discuss shortly, explanations can also be derived from models whose internal mechanisms are neither transparent nor inherently interpretable to humans.
+These concepts represent a progression from visibility to understanding and explanation, rather than a strict hierarchy.
 
 ### 5.1.1 Transparency
 
-From a computational perspective, the internal operations of an AI model are not necessarily "hidden". Given access to a neural network's architecture, parameters, inputs, and relevant execution states, we can, in principle, inspect the computations through which a particular output is generated. However, having access to billions of numerical parameters and intermediate computations does not necessarily provide a meaningful understanding of the model's behavior. In this book, we use the term **transparency** to describe the extent to which the internal structures, mechanisms, and operations of an AI model or system are exposed for examination. 
+Transparency concerns the extent to which the internal structures, mechanisms, and operations of an AI model or system are exposed for examination.
 
-For example, a decision tree represents its decision-making process through an explicit tree structure in which internal nodes evaluate conditions associated with input features, branches represent different evaluation outcomes, and leaf nodes represent predictions or decisions. Unlike the distributed representations of a conventional deep neural network, the decision-making structure of a decision tree is directly accessible for examination. Other forms of transparent representations include mathematical expressions, logical rules, decision tables, and relationship graphs. Some neuro-symbolic approaches also seek to combine the learning capabilities of neural networks with explicit symbolic representations of knowledge and reasoning processes.
+For example, decision trees[[1](https://doi.org/10.1201/9781315139470)] explicitly represent decision criteria, evaluation paths, and outcomes. Other transparent representations include mathematical expressions, logical rules, decision tables, and relationship graphs. Neuro-symbolic approaches also seek to combine neural learning capabilities with explicit symbolic representations.
 
-However, transparency alone does not necessarily imply human understanding. A decision tree containing thousands of nodes may be entirely transparent in the sense that its complete structure is accessible, yet its overall decision-making logic may be beyond the cognitive capacity of a human observer. Similarly, making the weights and architecture of a large neural network publicly available improves its transparency in terms of accessibility, but does not necessarily make its decision-making mechanisms understandable. Transparency is therefore an important foundation for understanding intelligent systems, but it is not sufficient by itself.
+However, transparency does not necessarily imply human understanding. A decision tree containing thousands of nodes may be fully transparent yet difficult to comprehend. Similarly, exposing the architecture and parameters of a neural network does not necessarily make its decision-making mechanisms understandable.
 
 ### 5.1.2 Interpretability
 
-While transparency concerns the visibility of a model's internal mechanisms, **interpretability** concerns the extent to which humans can comprehend the meanings and roles of these mechanisms. Consider the example of a decision tree. A relatively shallow decision tree whose branching conditions are based on familiar, semantically meaningful features may be readily understood by a human observer. We can examine individual decision criteria, understand how different criteria interact, and form a mental model of how the tree makes decisions. However, even a relatively simple decision tree may be difficult to interpret if its branching conditions operate on abstract features extracted from a neural network. Although the decision-making structure remains transparent, the semantics of the features being evaluated may not be readily understandable to humans.
+Interpretability concerns the extent to which humans can comprehend the meanings and roles of a model's internal mechanisms. It depends on structural complexity, semantic meaningfulness, reasoning comprehensibility, and the knowledge and capabilities of the intended audience.
 
-Interpretability is therefore influenced by several factors:
+**Intrinsically interpretable models**, such as decision trees and rule-based models, derive their interpretability from their internal representations and computational mechanisms. Other approaches, such as Concept Bottleneck Models (CBMs)[[2](https://dl.acm.org/doi/10.5555/3524938.3525433)], introduce semantically meaningful intermediate representations into neural networks, allowing decisions to be examined in terms of recognizable concepts.
 
-* **Structural complexity.** The number of components, relationships, and operations that a human observer needs to comprehend.
-
-* **Semantic meaningfulness.** The extent to which internal representations correspond to concepts, properties, or relationships that humans can understand.
-
-* **Reasoning comprehensibility.** The extent to which the mechanisms through which different pieces of information are combined into decisions can be understood by humans.
-
-* **Audience capabilities.** The cognitive capabilities, domain knowledge, and technical expertise of the intended audience.
-
-There are various approaches to improving model interpretability. Some approaches construct models using inherently interpretable structures, such as decision trees, rule-based models, and symbolic expressions. Such models are often referred to as **intrinsically interpretable models**, as their interpretability arises from their internal representations and computational mechanisms rather than from a separate explanation process.
-
-Other approaches introduce semantically meaningful intermediate representations into neural networks. For example, Concept Bottleneck Models (CBMs) introduce an intermediate concept layer between input representations and task predictions, allowing humans to examine predictions in terms of recognizable concepts rather than exclusively in terms of abstract numerical representations.
-
-Interpretability does not necessarily require every aspect of a model to be understandable to humans. A model may employ complex, non-interpretable mechanisms for extracting information from raw inputs while using interpretable structures for subsequent decision-making. Such models establish a degree of interpretability at selected stages of the overall computational process.
-
-Furthermore, interpretability does not necessarily imply that a model reasons in the same way as a human. A model may discover relationships or decision-making patterns that are unfamiliar or counterintuitive to human experts while expressing them in structures that humans can examine and comprehend. One of the potential benefits of interpretable AI is precisely its ability to expose previously unknown relationships for human examination.
+Interpretability does not require every computational stage to be understandable. A model may employ complex neural mechanisms for feature extraction while using interpretable structures for decision-making. Furthermore, interpretability does not imply that a model must reason in the same way as humans. An interpretable model may expose previously unknown or counterintuitive relationships, allowing humans to examine and learn from them.
 
 ### 5.1.3 Explainability
 
-While interpretability concerns our ability to understand the internal mechanisms of a model, **explainability** concerns our ability to obtain meaningful accounts of its behaviors and outcomes.
+Explainability concerns our ability to obtain meaningful accounts of model behaviors and outcomes. Explanations may be global, describing general model behavior; local, accounting for individual decisions; contrastive, explaining why one outcome was selected over another; or counterfactual, identifying changes that could produce different outcomes.
 
-An interpretable decision tree may allow a human observer to understand how decisions are generally made. However, when presented with a particular decision, the observer may be interested in more specific questions: Which criteria contributed to this decision? Why was one outcome selected over another? What changes to the input might have resulted in a different outcome?
+Explanations can be derived from intrinsically interpretable models or through **post-hoc explanation methods** applied to trained models. Common post-hoc methods include:
 
-Explainability seeks to address such questions by presenting relevant information in a form that is meaningful to its intended audience.
+* **Feature attribution:** Estimating feature contributions, as in SHAP[[3](https://dl.acm.org/doi/10.5555/3295222.3295230)] and Integrated Gradients[[4](https://dl.acm.org/doi/10.5555/3305890.3306024)].
+* **Surrogate modeling:** Approximating complex model behaviors using simpler models, as in LIME[[5](https://dl.acm.org/doi/10.1145/2939672.2939778)].
+* **Sensitivity and counterfactual analysis:** Examining how input changes affect predictions.
+* **Concept-based explanations:** Characterizing model behaviors through human-understandable concepts, as in TCAV[[6](https://arxiv.org/pdf/1711.11279)].
 
-Explanations can be provided at different levels and for different purposes:
+Post-hoc explanations are particularly useful for black-box models, but they may approximate model behavior rather than reveal its actual decision-making mechanisms. An important distinction is that a plausible explanation is not necessarily a faithful one. A large language model may articulate a convincing justification without accurately reflecting the mechanisms that produced its decision. Explanations should therefore be evaluated in terms of faithfulness, completeness, stability, comprehensibility, and actionability, considering the needs of their intended audiences.
 
-* **Global explanations** describe the general behaviors, decision-making patterns, and tendencies of a model.
+### 5.1.4 Explainability of an Agentic System
 
-* **Local explanations** focus on particular instances, attempting to account for why specific predictions or decisions were made.
+In agentic systems, explainability extends beyond individual models to the interactions among agents, tools, knowledge sources, policies, and human participants throughout intent fulfillment. Understanding an outcome requires knowing how the intent was interpreted, what evidence was acquired, what decisions were made, what constraints were applied, and under whose authority actions were performed.
 
-* **Contrastive explanations** attempt to explain why a particular outcome was selected instead of another possible outcome.
+Agentic system explainability relies on several related properties:
 
-* **Counterfactual explanations** examine how changes to certain input conditions might lead to different outcomes.
+* **Observability:** Understanding system states and behaviors.
+* **Traceability:** Reconstructing decisions, operations, and interactions.
+* **Provenance:** Establishing the origins and transformations of information and artifacts.
+* **Auditability:** Independently examining activities against applicable requirements and policies.
+* **Contestability:** Enabling stakeholders to challenge decisions and seek corrections.
 
-These categories are not mutually exclusive. For example, a local explanation may also be contrastive or counterfactual in nature.
-
-Explainability does not necessarily require the underlying model to be inherently interpretable. Broadly speaking, explanations can be derived either from the explicit decision-making structures of an intrinsically interpretable model or through **post-hoc explanation methods** applied to a trained model without fundamentally changing its underlying architecture.
-
-Common post-hoc explanation methods include:
-
-* **Feature attribution.** These methods assign importance or contribution scores to individual input features with respect to a model's prediction. Representative techniques include SHAP (SHapley Additive exPlanations) and Integrated Gradients. Note that attributed importance does not necessarily establish a causal relationship between a feature and an outcome.
-
-* **Surrogate models.** These methods construct simpler, interpretable models to approximate the behavior of more complex models, either globally or within the neighborhood of a particular input. LIME (Local Interpretable Model-agnostic Explanations) is a representative example of local surrogate modeling.
-
-* **Sensitivity and perturbation analysis.** These methods examine how changes to individual features or combinations of features affect model predictions, providing insights into the dependencies between inputs and outputs.
-
-* **Counterfactual explanations.** These methods identify alternative input conditions under which a model would produce a different outcome, helping users understand decision boundaries and potentially actionable changes. However, such changes are not necessarily feasible or meaningful in the physical world.
-
-* **Concept-based explanations.** These methods characterize model behaviors in terms of human-understandable concepts rather than individual input features or internal numerical representations. TCAV (Testing with Concept Activation Vectors) is a representative example.
-
-Post-hoc explanation methods are particularly valuable when dealing with existing black-box models whose architectures cannot be modified. However, these methods may characterize or approximate model behavior without fully revealing the underlying decision-making mechanisms. The faithfulness, stability, and completeness of such explanations must therefore be evaluated independently.
-
-The following diagram illustrates two possible paths toward explainability. The first follows the conceptual progression from transparency to interpretability and explainability. The second leverages post-hoc explanation methods to derive explanations from models that are not intrinsically interpretable.
+These properties provide the foundation for evidence-based explanations.
 
 ```mermaid
 flowchart TD
-    A[AI Model]
+    A[User Intent] --> B[Intent Fulfillment]
+    B --> C[Fulfillment Outcome]
 
-    A --> B[Explicit and Accessible Representations]
-    A --> C[Black-box Representations]
+    A -.-> D[Intent and Constraint Records]
+    B -.-> E[Decision Records, Execution Traces and Provenance]
+    C -.-> F[Outcome Records]
 
-    B --> D[Transparency]
-    D -->|Semantic meaning and manageable complexity| E[Interpretability]
-    E -->|Derivation and presentation| G[Explainability]
-
-    C --> F[Post-hoc Explanation Methods]
-    F -->|Attribution, approximation, and analysis| G
-
-    G --> H[Human Understanding]
-
-    H --> I[Trust Calibration, Diagnosis, and Intervention]
+    D --> G[System-Level Explanation]
+    E --> G
+    F --> G
 ```
 
-*Figure 5.1 – Two paths toward explainability: intrinsic interpretability and post-hoc explanation.*
+*Figure 5.2 – Establishing system-level explainability through evidence collected throughout intent fulfillment.*
 
-An important distinction must be made between an explanation that is plausible to a human observer and one that faithfully reflects the actual decision-making process of a model. A large language model, for instance, may generate a convincing explanation for a decision without that explanation accurately representing the computational mechanisms that produced the decision. The ability to articulate a reasonable justification does not necessarily imply the ability to faithfully explain one's own behavior.
+An important distinction exists between explaining the generation of a proposed decision and explaining its acceptance and execution. Although the former may remain difficult with black-box models, the latter can be governed by explicit, observable, and independently verifiable mechanisms. Explicit intent representations, structured fulfillment processes, and independent governance mechanisms therefore contribute to both reliability and explainability. However, collecting operational evidence must not unnecessarily compromise privacy, confidentiality, or security.
 
-Furthermore, explanations themselves should be evaluated along multiple dimensions, including:
+## 5.2 AI Security
 
-* **Faithfulness.** Does the explanation accurately reflect the behavior or decision-making mechanisms of the underlying model?
+Agentic systems inherit many of the security challenges of conventional software systems, including unauthorized access, data breaches, software supply chain attacks, and compromised infrastructure. However, the introduction of AI models as reasoning and decision-making components, together with their ability to interact with external systems and perform autonomous actions, introduces additional attack surfaces and security challenges.
 
-* **Completeness.** Does the explanation account for the relevant factors that contributed to the outcome?
+AI security is a broad and rapidly evolving field. Rather than providing a comprehensive account of AI security, this section introduces several categories of additional threats that agentic systems may face and establishes the security considerations that inform our subsequent discussions of engineering practices.
 
-* **Stability.** Do similar inputs and model behaviors produce reasonably consistent explanations?
+### 5.2.1 Model-Level Attacks
 
-* **Comprehensibility.** Can the intended audience understand the explanation?
+AI models themselves can become targets of attacks. Unlike conventional software components whose behaviors are primarily defined through explicit programming, AI models acquire their behaviors through training. This introduces additional opportunities for adversaries to manipulate model behaviors.
 
-* **Actionability.** Does the explanation provide sufficient information for humans to make informed decisions or intervene when necessary?
+* **Data poisoning.** Introducing malicious or misleading data into training or fine-tuning datasets to manipulate the learned behaviors of a model.
+* **Backdoor attacks.** Introducing hidden behaviors that are activated by specific triggers while preserving apparently normal model behaviors under other conditions.
+* **Adversarial examples.** Crafting inputs that cause a model to produce incorrect predictions or undesirable behaviors, potentially through modifications that are imperceptible to humans.
+* **Model extraction.** Attempting to reconstruct a proprietary model or approximate its functionality through interactions with the model.
+* **Training data extraction.** Attempting to recover sensitive information memorized by a model during training.
 
-These properties may involve trade-offs. A highly detailed explanation may be more complete but less comprehensible, while a simplified explanation may be easier to understand at the expense of omitting certain relevant details.
+These threats highlight the importance of model provenance, training data integrity, model evaluation, and securing the AI model supply chain.
 
-The usefulness of an explanation also depends on its intended audience and purpose. A software engineer diagnosing a model failure, a domain expert evaluating a recommendation, a regulatory auditor examining compliance, and an end user affected by a decision may require substantially different explanations of the same outcome.
+### 5.2.2 Prompt and Context Attacks
 
-Explainability is therefore not merely a property of an AI model. It is also a property of the interaction between an intelligent system and the humans who seek to understand its behavior.
+In conventional software systems, instructions and data are generally separated through explicit computational interfaces. In LLM-based systems, instructions and data are often represented in the same natural language context. This creates opportunities for adversaries to manipulate model behaviors through seemingly legitimate inputs.
 
-### 5.1.4 From Model-Level to System-Level Explainability
+* **Direct prompt injection.** Introducing malicious instructions through direct interactions with a model to override or redirect its intended behaviors.
+* **Indirect prompt injection.** Embedding malicious instructions in external information sources, such as web pages, documents, emails, or tool responses, that an agent subsequently consumes.
+* **Jailbreaking.** Circumventing model-level safety restrictions to induce behaviors that the model is intended to prohibit.
+* **Context manipulation.** Introducing misleading information, fabricated evidence, or false assumptions into a model's context to influence its reasoning and decisions.
+* **Memory poisoning.** Introducing malicious or misleading information into persistent memory, potentially influencing future decisions across multiple interactions and sessions.
 
-In the context of agentic systems, explainability extends beyond the behaviors of individual AI models. An agentic system may involve multiple models, agents, tools, knowledge sources, policies, and human participants working together to fulfill an intent.
+These attacks demonstrate that information consumed by an agentic system cannot automatically be treated as trusted instructions, regardless of how relevant or authoritative it may appear.
 
-Understanding the reasoning behind an individual model prediction may reveal relatively little about why the overall system produced a particular outcome.
+### 5.2.3 Agent-Level and System-Level Attacks
 
-For example, when an agentic system makes a purchasing decision on behalf of a user, we may want to understand not only how a model evaluated the available options but also how the original intent was interpreted, what information was acquired, which alternatives were considered, what constraints were applied, and under whose authority the transaction was performed.
+The consequences of attacks become more significant when AI models are empowered to perform actions. A compromised model response may no longer result merely in an incorrect answer but may lead to unauthorized operations with real-world consequences.
 
-In this context, several closely related system-level properties become important:
+Additional threats include:
 
-* **Observability.** The ability to understand the current operational state and behaviors of a system through its exposed signals and records.
+* **Tool manipulation.** Exploiting malicious tool descriptions, compromised tool implementations, or fabricated tool responses to influence agent behaviors.
+* **Privilege escalation.** Manipulating an agent into exercising permissions beyond those authorized for a particular intent.
+* **Intent hijacking.** Redirecting an agent's fulfillment process toward objectives that do not reflect the user's original intent.
+* **Inter-agent attacks.** Exploiting trust relationships among collaborating agents to propagate malicious instructions, misinformation, or unauthorized requests.
+* **Resource exhaustion.** Inducing excessive reasoning, repeated tool invocations, or uncontrolled agent interactions to consume computational or financial resources.
 
-* **Traceability.** The ability to reconstruct the sequence of decisions, operations, and interactions that contributed to an outcome.
+In multi-agent systems, these threats may propagate across components, amplifying the consequences of an initially localized compromise.
 
-* **Provenance.** The ability to establish the origins, transformations, and relationships of information and artifacts utilized or generated during intent fulfillment.
+### 5.2.4 Security by Architectural Design
 
-* **Auditability.** The ability to independently examine system activities and determine whether they comply with applicable policies, requirements, and governance constraints.
+Although model-level safeguards are important, the probabilistic nature of AI models makes it difficult to guarantee that such safeguards will remain effective under all circumstances. Agentic systems should therefore not rely exclusively on AI models to enforce their own security boundaries.
 
-* **Contestability.** The ability of human stakeholders to challenge system decisions, request further explanations, and seek appropriate corrections or remedies.
+Established security principles, including least privilege, defense in depth, separation of duties, and zero trust, remain applicable. However, their application must extend to AI-specific architectural constructs, including context management, persistent memory, tool invocation, agent collaboration, and intent fulfillment.
 
-Although these properties do not necessarily establish explainability by themselves, they provide important foundations upon which meaningful and verifiable explanations can be constructed.
+In particular, a distinction should be made between the ability of an AI model to propose an action and the authority of the system to execute that action. Authorization, policy enforcement, resource constraints, and critical validation should be implemented through independently enforced mechanisms wherever possible.
 
-System-level explainability therefore requires additional mechanisms, such as intent fulfillment histories, decision records, information provenance, policy evaluation records, and execution traces. These mechanisms provide observable evidence upon which explanations can be constructed.
+The objective is not necessarily to eliminate every possibility of model manipulation, but to prevent compromised model behaviors from escalating into unauthorized or harmful system behaviors. We will revisit these principles through specific architectural patterns and engineering practices in subsequent chapters.
 
-The following diagram illustrates how explainability can be established at the system level, independently of the intrinsic interpretability of individual models.
+## 5.3 Summary 
 
-```mermaid
-flowchart TD
-    A[User Intent] --> B[Intent Fulfillment Process]
+Responsible AI and AI security are collective responsibilities that extend beyond technical considerations into governance, public policy, and societal engagement. From an engineering perspective, this chapter introduces two foundational aspects of building responsible agentic systems: explainability and security.
 
-    B --> C[Models and Agents]
-    B --> D[Tools and External Services]
-    B --> E[Policies and Approval Gates]
+We distinguish transparency, interpretability, and explainability as a conceptual progression from visibility to understanding and meaningful explanation. While individual AI models may remain black boxes, agentic systems can achieve system-level explainability through observability, traceability, provenance, auditability, and contestability. Importantly, explaining why a decision was accepted and executed does not necessarily require understanding how it was initially generated.
 
-    C --> F[Fulfillment Outcome]
-    D --> F
-    E --> F
+Agentic systems inherit conventional software security challenges while introducing additional attack surfaces at the model, prompt, context, and system levels. Established security principles remain applicable but must extend to AI-specific architectural constructs, including memory, tool invocation, agent collaboration, and intent fulfillment.
 
-    A -.-> G[Intent and Constraint Records]
-    C -.-> H[Decision and Evidence Records]
-    D -.-> I[Execution Traces and Provenance]
-    E -.-> J[Policy and Approval Records]
-    F -.-> K[Outcome Records]
+A central engineering principle emerging from both discussions is the separation of AI reasoning from operational authority. By governing AI-generated decisions through explicit, observable, and independently enforced mechanisms, we can build systems that remain accountable and secure even when the behaviors of individual AI models are not fully understood or predictable.
 
-    G --> L[System-Level Explanation]
-    H --> L
-    I --> L
-    J --> L
-    K --> L
+## References
 
-    L --> M[Users]
-    L --> N[Engineers and Operators]
-    L --> O[Auditors and Other Stakeholders]
-```
-
-*Figure 5.2 – Establishing system-level explainability through observable evidence collected throughout intent fulfillment. Dashed arrows represent the collection of evidence and operational records.*
-
-Note that the information collected throughout intent fulfillment does not necessarily need to expose every internal computation of every participating AI model. For example, we may not be able to explain precisely why a particular language model proposed a specific fulfillment strategy. However, we may still be able to establish what strategy was proposed, what evidence was available at the time, what alternatives were evaluated, what validation criteria were applied, and why the strategy was ultimately accepted or rejected.
-
-This introduces an important distinction between explaining the generation of a proposed decision and explaining the acceptance and execution of that decision. While the former may remain difficult when dealing with black-box models, the latter can often be governed by explicit, observable, and independently verifiable mechanisms.
-
-As discussed in Chapter 4, explicit intent representations, structured fulfillment processes, and independently enforced governance mechanisms can improve the reliability of agentic systems. These same architectural constructs can also contribute to system-level explainability by making the relationships among goals, decisions, actions, and outcomes more explicit.
-
-However, the collection of detailed execution records must itself be governed responsibly. Such records may contain sensitive information, proprietary data, or personal information. Transparency and explainability should therefore be pursued without unnecessarily compromising privacy, confidentiality, or security.
-
-Ultimately, the objective of Explainable AI is not simply to make intelligent systems more understandable. It is to enable humans to establish appropriate trust in these systems, diagnose their behaviors, challenge their decisions, and intervene meaningfully in their operations.
+- [1] Breiman, L., Friedman, J. H., Olshen, R. A., & Stone, C. J. (1984). [Classification and Regression Trees](https://doi.org/10.1201/9781315139470). Wadsworth International Group.
+- [2] Koh, P. W., Nguyen, T., Tang, Y. S., Mussmann, S., Pierson, E., Kim, B., & Liang, P. (2020). [Concept Bottleneck Models](https://dl.acm.org/doi/10.5555/3524938.3525433). Proceedings of the 37th International Conference on Machine Learning (ICML), 5338–5348.
+- [3] Lundberg, S. M., & Lee, S. I. (2017). [A Unified Approach to Interpreting Model Predictions](https://dl.acm.org/doi/10.5555/3295222.3295230). Advances in Neural Information Processing Systems (NeurIPS), 30.
+- [4] Sundararajan, M., Taly, A., & Yan, Q. (2017). [Axiomatic Attribution for Deep Networks](https://dl.acm.org/doi/10.5555/3305890.3306024). Proceedings of the 34th International Conference on Machine Learning (ICML), 3319–3328.
+- [5] Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). ["Why Should I Trust You?": Explaining the Predictions of Any Classifier](https://dl.acm.org/doi/10.1145/2939672.2939778). Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 1135–1144. 
+- [6] Kim, B., Wattenberg, M., Gilmer, J., Cai, C., Wexler, J., Viegas, F., & Sayres, R. (2018). [Interpretability Beyond Feature Attribution: Quantitative Testing with Concept Activation Vectors (TCAV)](https://arxiv.org/pdf/1711.11279). Proceedings of the 35th International Conference on Machine Learning (ICML), 2668–2677.

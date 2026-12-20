@@ -14,11 +14,11 @@
 * [**Chapter 2: Intents, Value, and Intellectual Property**](./chapter-2-intents-value-and-intellectual-property.md)
 * [**Chapter 3: Basic Concepts**](./chapter-3-basic-concepts.md)
 * [**Chapter 4: Agentic System Reliability**](./chapter-4-agentic-system-reliability.md)
-* [**Chapter 5:  Responsible AI and AI Security**]
+* [**Chapter 5:  Responsible AI and AI Security**](./chapter-5-responsible-ai-and-ai-security.md)
 
 ### Part II: Agentic Software Engineering
 
-* **Chapter x: The Agentic Software Development Lifecycle**
+* [WIP - **Chapter 6: The Agentic Software Development Lifecycle**]
 * **Chapter x: Greenfield vs. Brownfield Development**
 * **Chapter x: Intent and Requirements Engineering**
 * **Chapter x: Agentic Software Architecture and Design**
@@ -58,11 +58,11 @@
 * **Chapter x: Intent-Driven Computing**
 * **Chapter x: Adaptive Software Architecture**
 * **Chapter x: Dynamic and Generative User Experiences**
-* **Chapter x: Ubiquitous AI**
 * **Chapter x: The Future of Software Engineering Education**
 * **Chapter x: The Evolving Role of Software Engineers**
 * **Chapter x: Open Questions and Research Directions**
-
+* **Chapter x: Ubiquitous AI**
+* **Chapter x: Robots as a Service**
 ## Contributions
 
 * We welcome feedback, corrections, and suggestions in the form of GitHub issues.
