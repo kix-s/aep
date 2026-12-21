@@ -5,6 +5,10 @@
 | **Learning Objectives** | 💡 Understand agents and the fundamental relationships between trust, delegated authority, and autonomy.<br/>💡 Understand the three functional aspects of a harness: capability enablement, execution support, and behavioral governance.<br/>💡 Distinguish prompt engineering, context engineering, and loop engineering.<br/>💡 Recognize common agent collaboration patterns and their engineering implications.<br/>💡 Understand the seven-layer reference model of agentic systems and the architectural concerns associated with each layer. |
 |||
 
+<p align="center">
+  <img src="./images/chapter-3.png" width="500" />
+</p>
+
 In the book title and throughout the first two chapters, we have casually used the terms "agentic" and "agents" in various places. Although we believe that general intuitions were sufficient for the first two chapters, we now need to clarify what we really mean by "agentic engineering" and "agents" in general, so that our subsequent discussions are better grounded.
 
 Generative AI has inspired a new set of engineering practices since the early 2020s. Many new concepts have emerged rapidly (and some have faded away just as quickly), without broad consensus on their precise definitions. We will present our definitions of these concepts in this section. Rather than aiming for scientific precision, we focus on common sense and intuitions that we believe will hold as the technology evolves. Hence, we deliberately avoid unnecessary specificity and aim to define just enough to establish a coherent conceptual foundation upon which we can build our reasoning throughout this book.
