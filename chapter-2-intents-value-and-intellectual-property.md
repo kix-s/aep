@@ -5,6 +5,11 @@
 | **Learning Objectives** | 💡 Understand intents as a foundational abstraction for agentic systems.<br/>💡 Understand how intent fulfillment can be used to measure the effectiveness and efficiency of agentic systems.<br/>💡 Recognize the importance of capturing, accumulating, and preserving intellectual assets through intent fulfillment histories.<br/>💡 Understand how intents can support security, governance, reliability, and portability in agentic systems.<br/>💡 Understand how an intent-centric view enables value measurement, continuous optimization, and the discovery of new value opportunities. |
 ||| 
 
+<p align="center">
+  <img src="./images/chapter-2.png" width="500" />
+</p>
+
+
 When we introduced the dual-loop process in Chapter 1, we placed intents at the center of the diagram. This was not accidental. We believe that intents and their fulfillment provide pivotal abstractions not only for understanding agentic systems but also for reasoning about the value these systems generate.
 
 The companies that are most successful in applying generative AI will not necessarily be those that use the latest and greatest models, but those that can establish a clear financial model, an operational value plane, a flywheel for continuous improvement, and an engine for innovation. More importantly, they need to ensure that the value generated through their continued use of AI is not merely transient, but contributes to the accumulation of enduring intellectual assets and sustainable competitive advantages.
@@ -37,15 +42,14 @@ More importantly, these metrics are centered around what the system accomplishes
 
 When intents are explicitly represented as first-class entities, their fulfillment histories can be systematically captured, stored, and analyzed. These histories can record not only the outcomes of business activities but also the associated constraints, contextual information, decisions, execution paths, exceptions, and feedback. Collectively, they capture how an organization conducts its business and how intelligence is applied throughout its business processes.
 
-Through data analysis techniques such as anomaly detection and pattern analysis, organizations can discover recurring fulfillment patterns, identify inefficiencies, and continuously refine their business processes.
-
-However, the significance of capturing intent fulfillment histories goes beyond operational optimization. It provides a mechanism for transforming intelligence obtained from managed large language models into intellectual assets under an organization's own control.
+Through data analysis techniques such as anomaly detection and pattern analysis, organizations can discover recurring fulfillment patterns, identify inefficiencies, and continuously refine their business processes. However, the significance of capturing intent fulfillment histories goes beyond operational optimization. It provides a mechanism for transforming intelligence obtained from managed large language models into intellectual assets under an organization's own control.
 
 For example, an organization may extract recurring fulfillment patterns into reusable workflows, capture domain-specific decision-making criteria as explicit business rules, or construct evaluation datasets from successful and unsuccessful fulfillment experiences. Where appropriate, the accumulated knowledge and validated fulfillment examples can also be used to fine-tune or distill intelligence into models based on open-weight language models (subject to applicable licensing and contractual requirements). These models can then be hosted within the organization's own infrastructure or on a trusted platform.
 
 Through these mechanisms, an organization can progressively build its own body of domain-specific intelligence. It can gain greater control over its intellectual assets, reduce its dependency on particular managed language models, and retain the benefits of accumulated experience even as the underlying models evolve.
 
-We envision that such a pattern will become an increasingly important operating model for enterprises in the coming years: leveraging the capabilities of frontier models to discover solutions and generate value, while continuously capturing, validating, and distilling the resulting intelligence into assets under their own control.
+We envision that such a pattern will become an increasingly important operating model for enterprises in the coming years: leveraging the capabilities of frontier models to discover solutions and generate value, while continuously capturing, validating, and distilling the resulting intelligence into assets under their own control. This vision echoes Satya Nadella's discussion in The Two Frontiers on Intelligence [[1](https://x.com/satyanadella/status/2129601701812592963)] and highlights the importance of developing enterprise-owned intelligence as a source of sustainable competitive advantage in the AI era.
+
 
 > **DO:** Extract domain-specific intelligence from interactions with managed large language models and distill it into reusable intellectual assets and models under your control.
 
@@ -57,7 +61,11 @@ Traditional permission models primarily revolve around identities, roles, and re
 
 Intent introduces an additional governance dimension: **purpose**. By explicitly associating permissions with intents, agents can be granted just-in-time (JIT), least-privilege access only when required to fulfill a specific intent. This enables more precise security controls, stronger compliance, and reduced operational risk. For example, a developer may use a coding agent with read-write access to a local repository because the agent needs to make updates. However, when fulfilling a documentation update intent, the agent may only need write access to the relevant documentation files. When fulfilling a code review intent, the agent may only need read-only access. When fulfilling a testing intent, the agent may need permission to invoke an approved test harness, without necessarily having permission to modify the source code or deploy the application.
 
-In other words, the capabilities of an agent and the permissions granted to it do not necessarily need to have a fixed relationship. An agent may be equipped with a broad range of capabilities, while the subset of capabilities it is authorized to exercise at any given time is dynamically determined by the intent it is fulfilling. Furthermore, permissions associated with an intent can have their own lifecycle. They can be granted when fulfillment begins, refined as the fulfillment path becomes clearer, and revoked when fulfillment completes, is suspended, or is terminated. If an agent discovers that additional permissions are required, it can request them along with a justification in the context of the intent being fulfilled. Such requests must be evaluated against independently established security policies rather than approved solely on the basis of the agent's own reasoning.
+<p align="center">
+  <img src="./images/jit.png" width="600" />
+</p>
+
+In other words, the capabilities of an agent and the permissions granted to it do not necessarily need to have a fixed relationship. An agent may be equipped with a broad range of capabilities, while the subset of capabilities it is authorized to exercise at any given time is dynamically determined by the intent it is fulfilling. Furthermore, permissions associated with an intent can have their own lifecycle. They can be granted when fulfillment begins, refined as the fulfillment path becomes clearer, and revoked when fulfillment completes, is suspended, or is terminated. If an agent discovers that additional permissions are required, it can request them along with a justification in the context of the intent being fulfilled. Such escalation is explict and auditable. And such requests must be evaluated against independently established security policies rather than approved solely on the basis of the agent's own reasoning.
 
 This intent-centric approach does not replace existing identity and access management mechanisms. Instead, it complements them by introducing a dynamic authorization scope tied to the purpose and context of an agent's activities. It also provides a more meaningful basis for auditing: rather than merely recording which agent accessed which resource, we can associate each access with the intent that justified it. By making intent an explicit security boundary, we can design systems that leverage increasingly capable and autonomous agents without necessarily granting them increasingly broad standing permissions. This allows the intelligence of an agent and the authority it exercises to evolve independently.
 
@@ -65,13 +73,11 @@ This intent-centric approach does not replace existing identity and access manag
 
 When the fulfillment history of an intent is continuously updated and persisted throughout its fulfillment process, another agent can potentially resume fulfillment if the original agent or its hosting system fails. This is because the intent, together with its associated fulfillment history, captures not only the goal, constraints, and contextual information required for fulfillment but also the intermediate states and progress made toward achieving the goal.
 
-Such an intent can also be transferred across agent or system boundaries to facilitate multi-agent collaboration and cross-system integration. For example, when agents in one region become unavailable due to a regional outage, their outstanding intents can be transferred to another region for continued execution. Similarly, an agent may hand off a partially fulfilled intent to another agent with more specialized capabilities or delegate portions of an intent to other agents. 
-
 This introduces a separation between the lifecycle of an intent and the lifecycle of the agent fulfilling it. An agent may be transient, replaceable, or even stateless, while an intent and its fulfillment state can persist independently. With appropriate checkpointing, state management, and recovery mechanisms, the continuity of business activities does not have to depend on the continuity of individual agents.
 
 Even at the individual intent level, an explicitly represented intent provides a logical boundary for context management. As introduced in Chapter 1, intelligent agents may face challenges when their contexts become too large or when relevant information is gradually lost through context compression. An intent provides an explicit and reconstructable context boundary, allowing an agent to establish a fresh working context from relevant information and persisted fulfillment states rather than relying entirely on an increasingly long conversation history. This also facilitates the reproduction, investigation, and validation of agent behavior. Although reconstructing the same context does not necessarily guarantee identical behavior from a probabilistic model, it provides a more controlled environment in which fulfillment activities can be examined, reevaluated, or retried.
 
-By managing intents as persistent and portable entities, we can make intelligent agents more replaceable, fulfillment processes more resilient, and context management more systematic.
+Such an intent can also be transferred across agent and system boundaries to facilitate multi-agent collaboration and cross-system integration. We envision a future software ecosystem composed of specialized agents supported by diverse underlying infrastructures, knowledge bases, tools, and reasoning capabilities. For example, a Microsoft 365 agent may have deeper contextual understanding of organizational documents, communications, and collaboration activities, while a Salesforce agent may have more specialized knowledge of customer relationships, sales processes, and business opportunities. In such an ecosystem, an agent may hand off a partially fulfilled intent to another agent better equipped to continue its fulfillment, or delegate portions of an intent to multiple specialized agents. By making intent a transferable abstraction, agents can collaborate around a shared purpose without necessarily sharing the same underlying implementation, execution environment, or reasoning model.
 
 ### 2.1.5 Other Benefits of Intents
 
@@ -95,7 +101,7 @@ Throughout the rest of this book, we will discuss other benefits associated with
 
 * **Intent as a billing unit.** Intents can also serve as billing units for service providers. Unlike consumption-based billing, intent-based billing creates a direct economic incentive for service providers to optimize fulfillment paths and reduce resource consumption while maintaining fulfillment quality. This better aligns the economic interests of service providers with the value delivered to their customers.
 
-* **Alignment with Zero Data Retention (ZDR).** By independently managing intents and their associated fulfillment contexts, an agentic system can leverage models through stateless invocations without relying on model providers to maintain persistent contextual information. Only information relevant to a particular inference needs to be supplied to the model, while persistent business states and fulfillment histories remain under the organization's control. This architectural approach aligns well with ZDR requirements and facilitates data sovereignty, data minimization, and model independence when combined with appropriate provider-side retention controls.
+* **Alignment with Zero Data Retention (ZDR)[[2](https://openai.com/index/offering-zero-data-retention-for-frontier-models/)].** By independently managing intents and their associated fulfillment contexts, an agentic system can leverage models through stateless invocations without relying on model providers to maintain persistent contextual information. Only information relevant to a particular inference needs to be supplied to the model, while persistent business states and fulfillment histories remain under the organization's control. This architectural approach aligns well with ZDR requirements and facilitates data sovereignty, data minimization, and model independence when combined with appropriate provider-side retention controls.
 
 Many of these benefits share a common architectural foundation: the explicit representation and independent management of intents allow us to decouple business goals, fulfillment states, intelligence, and execution environments. This separation enables us to apply many established software engineering principles to agentic systems while accommodating the dynamic and probabilistic nature of intelligent agents.
 
@@ -139,6 +145,8 @@ Ultimately, we envision intelligent systems that not only deliver value through 
 
 ## 2.3 Summary
 
+>**NOTE**: Summary is generated by AI and presented as it is.
+
 In this chapter, we have examined the significance of treating intents as first-class citizens in agentic systems. We have also explored how an intent-centric approach allows us to connect software engineering activities with business value generation, intellectual property accumulation, and continuous innovation. The following principles underpin many of the architectural designs and engineering practices we will discuss throughout the rest of this book:
 
 * **Intent as a unit of value measurement.** Measure intelligent systems by what they accomplish rather than merely what they do. Intents provide a common basis for associating resource consumption, fulfillment quality, and business outcomes, enabling meaningful evaluation and optimization of agentic systems.
@@ -158,6 +166,12 @@ In this chapter, we have examined the significance of treating intents as first-
 Ultimately, the success of an intelligent system should not be measured solely by the sophistication of the intelligence it employs, but by the value it delivers, the intellectual assets it accumulates, and its ability to continuously discover and realize new value opportunities.
 
 We believe that intent-centric engineering provides a foundational approach to achieving these objectives, allowing us to transform generative AI from a consumable capability into an enabler of sustainable growth and continuous innovation.
+
+
+## References
+
+- [1] Nadella, S. The Two Frontiers on Intelligence. X. https://x.com/satyanadella/status/2129601701812592963
+- [2] OpenAI. (2026, August 19). Offering Zero Data Retention for Frontier Models. https://openai.com/index/offering-zero-data-retention-for-frontier-models/
 
 ## Different Perspectives
 
