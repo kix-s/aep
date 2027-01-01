@@ -167,11 +167,19 @@ Ultimately, the success of an intelligent system should not be measured solely b
 
 We believe that intent-centric engineering provides a foundational approach to achieving these objectives, allowing us to transform generative AI from a consumable capability into an enabler of sustainable growth and continuous innovation.
 
+## Additional Notes
+
+1. Another challenge in long-running agentic workflows is a phenomenon known as **context anxiety**, in which models prematurely conclude or abandon tasks as they approach their perceived context limits, even when sufficient capacity remains. Unlike context degradation, where model performance deteriorates as context accumulates, context anxiety stems partly from the model's inability to accurately estimate its remaining computational needs. Anthropic[[3](https://www.anthropic.com/research/harness-design-long-running-apps)] demonstrated that context resets with structured handoffs can mitigate this behavior, while Igbinedion et al. [[4](https://arxiv.org/abs/2607.21616)] systematically investigated its underlying causes and demonstrated that it can be alleviated through model training.
+
 
 ## References
 
 - [1] Nadella, S. The Two Frontiers on Intelligence. X. https://x.com/satyanadella/status/2129601701812592963
 - [2] OpenAI. (2026, August 19). Offering Zero Data Retention for Frontier Models. https://openai.com/index/offering-zero-data-retention-for-frontier-models/
+- [3] Anthropic. (2026, March 24). Harness design for long-running application development. https://www.anthropic.com/research/harness-design-long-running-apps
+- [4] Igbinedion, I., Ross, J., Ricardez, E., Karaman, S., & So, E. (2026). Lost in context: Addressing context anxiety in large language models. Proceedings of the 43rd International Conference on Machine Learning (ICML), PMLR, 306. https://arxiv.org/abs/2607.21616
+
+
 
 ## Different Perspectives
 
