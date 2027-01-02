@@ -5,6 +5,11 @@
 | **Learning Objectives** | 💡 Understand the four interconnected loops of the Agentic Software Development Lifecycle: intent, fulfillment, learning, and evolution.<br/>💡 Leverage rapid prototyping for continuous intent discovery and value alignment.<br/>💡 Shift engineering reviews from implementation details toward evidence of successful intent fulfillment.<br/>💡 Establish mechanisms for measurable and governed system evolution.<br/>💡 Cultivate continuous learning and preserve collective engineering competence in increasingly autonomous environments.<br/>💡 Recognize the characteristics, benefits, and limitations of different organizational archetypes.<br/>💡 Understand how AI enables new forms of team organization and dynamic human–agent collaboration. |
 |||
 
+<p align="center">
+  <img src="./images/chapter-6.png" width="500" />
+</p>
+
+
 I've been coding for over 40 years. The seemingly boundless possibilities for creation have fascinated and fulfilled me, and they have kept me—and, I believe, many other coding enthusiasts—going for all these years. I read my first book on AI around 1993. It was a thin booklet written in Chinese that introduced some of the foundational concepts of neural networks. These concepts felt very foreign to me at the time, and I had little idea of what neural networks could eventually accomplish. I attempted to construct some simple networks myself. However, I was unaware of the training process and instead tried to construct the networks manually. Eventually, I found myself simply writing code in a different form. Looking back, I think that, deep down, I was not yet ready to accept that intelligence could emerge from such simple computational constructs.
 
 Fast-forward to the 2020s, and software engineers, regardless of their experience, are now confronted with intelligent entities that are faster, tireless, and increasingly capable of creative work. Prominent figures in the technology industry, such as Elon Musk and David Heinemeier Hansson (DHH), have suggested that manual coding may eventually become a recreational activity rather than an economic necessity[[1](https://www.livemint.com/technology/tech-news/elon-musk-says-ai-has-taken-hard-work-out-of-coding-predicts-seismic-shift-in-tech-jobs-11754275409608.html)][[2](https://lexfridman.com/dhh-david-heinemeier-hansson/)].
