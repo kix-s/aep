@@ -18,7 +18,7 @@
 
 ### Part II: Agentic Software Engineering
 
-* [WIP - **Chapter 6: The Agentic Software Development Lifecycle**]
+* [**Chapter 6: The Agentic Software Development Lifecycle**](./chapter-6-agentic-software-development-lifecycle.md)
 * **Chapter x: Greenfield vs. Brownfield Development**
 * **Chapter x: Intent and Requirements Engineering**
 * **Chapter x: Agentic Software Architecture and Design**
